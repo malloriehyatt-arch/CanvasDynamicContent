@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Algebra Lab</title>
+<meta name="claude:search" content="A hands-on Algebra review lab with seven interactive stations, three challenges each plus a free-play sandbox. Earn stars, XP, levels, streaks and badges by solving challenges with sliders and live graphs: midpoints, inequalities, parabolas, exponential growth, sequences, trend lines, number sorting. Looks like a graph-paper notebook.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#eef3f7;--grid:#d5e0ea;--ink:#1b2a41;--mute:#5a6a80;--card:#fff;--line:#b9c8d8;--hi:#f6d65a;--ok:#1f7a53;--okbg:#e0f3ea;--acc:#2b6cb0;--acc2:#c9661a;--btn:#1b2a41;--btnt:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121a26;--grid:#1c2738;--ink:#e6edf6;--mute:#9db0c6;--card:#1a2433;--line:#34445a;--hi:#8a7418;--ok:#5fcf9b;--okbg:#17372b;--acc:#7fb4ff;--acc2:#ffb066;--btn:#e6edf6;--btnt:#121a26}}
+:root[data-theme="dark"]{--bg:#121a26;--grid:#1c2738;--ink:#e6edf6;--mute:#9db0c6;--card:#1a2433;--line:#34445a;--hi:#8a7418;--ok:#5fcf9b;--okbg:#17372b;--acc:#7fb4ff;--acc2:#ffb066;--btn:#e6edf6;--btnt:#121a26}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font:17px/1.5 "Avenir Next","Segoe UI",system-ui,sans-serif;min-height:100vh}
+main{max-width:640px;margin:0 auto;padding:20px 16px 48px}
+h1{font:italic 700 36px/1.1 Georgia,"Times New Roman",serif;margin:8px 0 4px}
+h1 mark{background:var(--hi);color:var(--ink);padding:0 6px}
+h2{font:700 24px/1.2 Georgia,serif;margin:10px 0 4px}
+p.sub{color:var(--mute);margin:0 0 18px}
+button{font:inherit;cursor:pointer;border:2px solid var(--ink);background:var(--card);color:var(--ink);border-radius:6px;padding:12px 14px;text-align:left;width:100%}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+button.go{background:var(--btn);color:var(--btnt);text-align:center;font-weight:700;margin-top:10px}
+button.back{border:0;background:none;width:auto;padding:4px 0;color:var(--mute)}
+.st{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.st b{display:block;font:700 19px Georgia,serif}
+.st small{color:var(--mute)}
+.mk{margin-left:auto;font-size:22px;color:var(--ok)}
+.tag{font-size:14px;color:var(--mute)}
+.goal{background:var(--hi);color:#1b2a41;padding:12px 14px;border-radius:6px;margin:12px 0;font-weight:600}
+.ctl{margin-top:12px}
+label{display:block;margin-bottom:8px}
+label b{font-variant-numeric:tabular-nums;float:right}
+input[type=range]{width:100%;accent-color:var(--acc)}
+.tg{display:flex;gap:8px;margin-bottom:10px}
+.tg button{text-align:center;padding:8px}
+.tg button.on{background:var(--ink);color:var(--card)}
+.ro{margin-top:12px;padding:10px 12px;border:2px dashed var(--line);border-radius:6px;font:16px/1.6 Georgia,serif;background:var(--card)}
+.fb{margin-top:12px;padding:12px;border-left:6px solid var(--ok);background:var(--okbg);border-radius:4px}
+.note{margin-top:10px;color:var(--mute);min-height:1.5em}
+details{margin-top:12px;color:var(--mute)}
+.pool{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.pool button{width:auto;font:18px Georgia,serif;text-align:center}
+.bk{border:2px dashed var(--line);border-radius:6px;padding:8px;margin-bottom:10px;min-height:64px;background:var(--card)}
+.bk>div:first-child{font-size:14px;color:var(--mute);margin-bottom:6px}
+.cs{display:flex;gap:8px;margin:10px 0}.cs button{width:auto;text-align:center;padding:6px 14px;font-weight:700}.cs button.on{background:var(--ink);color:var(--card)}
+.hud{background:var(--card);border:2px solid var(--ink);border-radius:6px;padding:12px;margin:8px 0 14px}.hud>div:first-child{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.hud small{color:var(--mute)}
+.xp{height:10px;background:var(--line);border-radius:5px;margin:8px 0 4px;overflow:hidden}.xp i{display:block;height:100%;background:var(--acc2);transition:width .4s}
+.b{display:inline-block;border:2px solid var(--ink);border-radius:16px;padding:2px 10px;margin:0 6px 8px 0;font-size:14px;background:var(--card)}.b.lk{opacity:.45;border-style:dashed}
+.how{background:var(--card);border:2px solid var(--line);border-radius:6px;padding:8px 12px;margin:12px 0;color:var(--ink)}.how summary{font-weight:700;cursor:pointer}.how ol{margin:8px 0 4px;padding-left:22px}.how li{margin-bottom:6px}
+.goal.free{background:var(--okbg);color:var(--ink);border:2px dashed var(--ok)}.cs{flex-wrap:wrap}
+.stars{font-size:34px;line-height:1.2;color:#e0a800;letter-spacing:4px;animation:pop .5s}.stars .off{color:var(--line)}
+@keyframes pop{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.2)}100%{transform:scale(1);opacity:1}}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--card);padding:10px 16px;border-radius:8px;opacity:0;pointer-events:none;transition:.3s;text-align:center;z-index:9;max-width:90%}.toast.show{opacity:1;transform:translateX(-50%)}
+@media (prefers-reduced-motion:reduce){.stars{animation:none}.toast,.xp i{transition:none}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+const app=document.getElementById('app');
+
+function P(a,L){const[x0,x1,y0,y1,gx,gy]=a,W=320,H=300,X=x=>(x-x0)/(x1-x0)*W,Y=y=>H-(y-y0)/(y1-y0)*H;
+ let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Graph" style="width:100%;display:block;background:var(--card);border:2px solid var(--ink);border-radius:6px"><g stroke="var(--grid)">`;
+ for(let x=Math.ceil(x0/gx)*gx;x<=x1;x+=gx)s+=`<line x1="${X(x)}" x2="${X(x)}" y1="0" y2="${H}"/>`;
+ for(let y=Math.ceil(y0/gy)*gy;y<=y1;y+=gy)s+=`<line y1="${Y(y)}" y2="${Y(y)}" x1="0" x2="${W}"/>`;
+ s+=`</g><g stroke="var(--ink)" stroke-width="1.5"><line x1="0" x2="${W}" y1="${Y(0)}" y2="${Y(0)}"/><line x1="${X(0)}" x2="${X(0)}" y1="0" y2="${H}"/></g>`;
+ return s+L(X,Y)+'</svg>'}
+const dot=(X,Y,x,y,c,r=6,f=1)=>`<circle cx="${X(x)}" cy="${Y(y)}" r="${r}" fill="${f?c:'var(--card)'}" stroke="${c}" stroke-width="2.5"/>`;
+const seg=(X,Y,a,b,c,w=3,d='')=>`<line x1="${X(a[0])}" y1="${Y(a[1])}" x2="${X(b[0])}" y2="${Y(b[1])}" stroke="${c}" stroke-width="${w}" stroke-dasharray="${d}"/>`;
+function curve(X,Y,f,x0,x1,c){let p='';for(let i=0;i<=120;i++){const x=x0+(x1-x0)*i/120;p+=(i?'L':'M')+X(x).toFixed(1)+' '+Y(f(x)).toFixed(1)}return `<path d="${p}" fill="none" stroke="${c}" stroke-width="3"/>`}
+const r1=n=>Math.round(n*100)/100;
+
+const ST={
+mid:{t:"Pin the midpoint",tags:"A.GSR.3 · distance, midpoint, slope",
+ctl:[["ax","A x",-8,8,1,-6],["ay","A y",-8,8,1,2],["bx","B x",-8,8,1,4],["by","B y",-8,8,1,-3]],
+ch:[
+{goal:"Place A and B so the midpoint is exactly (2, 1) and the points are exactly 10 units apart.",m:[2,1],d2:100,hint:"Average the coordinates to get the midpoint first, then adjust how far apart the points are. Think of a doubled 3-4-5 triangle.",why:"Distance is √(8² + 6²) = 10 and the midpoint averages the x's and y's. Many pairs share a midpoint, so distance narrows it down. A(−2, −2) and B(6, 4) work."},
+{goal:"Make the midpoint (0, −3) and the slope of segment AB exactly 2.",m:[0,-3],sl:2,hint:"Slope 2 means B is 1 right and 2 up from A, or 2 right and 4 up. Keep the points balanced around the midpoint.",why:"Slope is rise over run. A(−1, −5) and B(1, −1) have midpoint (0, −3) and slope 4 ÷ 2 = 2. Any pair on a slope-2 line, centered on the midpoint, works."},
+{goal:"Make the midpoint (3, −2) with a distance of √52 (about 7.2).",m:[3,-2],d2:52,hint:"√52 comes from a right triangle with legs 6 and 4. Try a run of 6 and a drop of 4.",why:"Legs of 6 and 4 give d = √(36 + 16) = √52 = 2√13. A(0, 0) and B(6, −4) work."}],
+draw(v,c){const mx=(v.ax+v.bx)/2,my=(v.ay+v.by)/2,dx=v.bx-v.ax,dy=v.by-v.ay,d=Math.hypot(dx,dy),m=dx==0?"undefined":r1(dy/dx);
+ const ok=mx==c.m[0]&&my==c.m[1]&&(c.d2==null||Math.abs(d*d-c.d2)<1e-9)&&(c.sl==null||(dx!=0&&dy/dx==c.sl));
+ return{svg:P([-10,10,-10,10,1,1],(X,Y)=>seg(X,Y,[v.ax,v.ay],[v.bx,v.by],'var(--ink)',2,'6 4')+dot(X,Y,c.m[0],c.m[1],'var(--ok)',10,0)+dot(X,Y,v.ax,v.ay,'var(--acc)')+dot(X,Y,v.bx,v.by,'var(--acc2)')+dot(X,Y,mx,my,'var(--ink)',4)),
+ read:`Midpoint (${mx}, ${my}) · Distance ${r1(d)} · Slope ${m}`,ok,note:`The green ring marks the target midpoint.`}}},
+ineq:{t:"Shade the safe zone",tags:"A.PAR.4 · linear inequalities",
+ctl:[["m","Slope m",-3,3,.5,0],["b","Intercept b",-6,6,1,0],["dir","Shade","tog",["above the line","below the line"]]],
+ch:[
+{goal:"Draw a boundary and shade a side so every blue dot is inside and every orange dot is outside.",G:[[-3,3],[0,4],[2,5]],R:[[-3,-4],[1,-2],[4,0]],hint:"Try a boundary with slope near 1, then decide whether the blue dots are above or below it.",why:"A solution region holds every point that makes the inequality true. For y > x + 1, the point (0, 4) works and (4, 0) doesn’t."},
+{goal:"This time the blue dots are low. Shade the side that holds them and excludes the orange ones.",G:[[-4,-3],[0,-2],[3,-5]],R:[[-3,2],[1,3],[4,1]],hint:"The blue dots are below the orange ones. A flat line might do it. Which side do you shade?",why:"“Below the line” means y < mx + b. A line like y < 0 works because every blue dot has a negative y and every orange dot has a positive y."},
+{goal:"The groups sit on a diagonal split. Find a line with a negative slope that separates them.",G:[[2,2],[4,3],[1,5]],R:[[-2,-2],[-4,1],[-1,-5]],hint:"Blue is up and to the right, orange is down and to the left. A line falling from left to right should pass between them.",why:"The line y = −x (x + y = 0) separates them: blue points have x + y > 0, orange points have x + y < 0. Slopes can be negative; shade above for y > −x."}],
+draw(v,c){const y1=-10*v.m+v.b,y2=10*v.m+v.b,top=v.dir?-10:10,inn=p=>v.dir?p[1]<v.m*p[0]+v.b:p[1]>v.m*p[0]+v.b,bad=c.G.filter(p=>!inn(p)).length+c.R.filter(inn).length;
+ return{svg:P([-10,10,-10,10,1,1],(X,Y)=>`<polygon points="${X(-10)},${Y(y1)} ${X(10)},${Y(y2)} ${X(10)},${Y(top)} ${X(-10)},${Y(top)}" fill="var(--hi)" opacity=".55"/>`+seg(X,Y,[-10,y1],[10,y2],'var(--ink)',3)+c.G.map(p=>dot(X,Y,p[0],p[1],'var(--acc)')).join('')+c.R.map(p=>dot(X,Y,p[0],p[1],'var(--acc2)')).join('')),
+ read:`y ${v.dir?'<':'>'} ${v.m}x ${v.b<0?'−':'+'} ${Math.abs(v.b)}`,ok:!bad,note:bad?`${bad} dot${bad>1?'s are':' is'} on the wrong side.`:''}}},
+quad:{t:"Launch a parabola",tags:"A.PAR.6 · A.FGR.7 · quadratics",
+ctl:[["p","Root 1",-6,6,1,1],["q","Root 2",-6,6,1,3],["a","Stretch a",-2,2,.5,1]],
+ch:[
+{goal:"A ball leaves the ground at x = −2 and lands at x = 6, peaking at height 8. Set both roots and a.",r:[-2,6],a:-.5,hint:"The roots are the x-axis crossings. The peak is halfway between them, so only a controls its height, and it must be negative.",why:"f(x) = a(x + 2)(x − 6). The vertex is at x = 2, where f = a(4)(−4) = −16a. Setting −16a = 8 gives a = −0.5."},
+{goal:"A fountain’s water crosses the ground at x = −4 and x = 2 and peaks at height 9.",r:[-4,2],a:-1,hint:"The peak is at x = −1. Plug that into a(x + 4)(x − 2) and see which a gives 9.",why:"At x = −1: a(3)(−3) = −9a. Setting −9a = 9 gives a = −1."},
+{goal:"A valley opens upward, crosses the x-axis at 1 and 5, and bottoms out at −8.",r:[1,5],a:2,hint:"The minimum is at x = 3. At that point (x − 1)(x − 5) = −4, so a × (−4) must equal −8.",why:"f(3) = a(2)(−2) = −4a = −8 gives a = 2. A positive a opens up and gives a minimum instead of a maximum."}],
+draw(v,c){const f=x=>v.a*(x-v.p)*(x-v.q),vx=(v.p+v.q)/2,vy=f(vx),B=-v.a*(v.p+v.q),C=v.a*v.p*v.q,fmt=n=>(n<0?'− ':'+ ')+Math.abs(n),tx=(c.r[0]+c.r[1])/2,ty=c.a*(tx-c.r[0])*(tx-c.r[1]);
+ return{svg:P([-8,8,-10,10,1,1],(X,Y)=>curve(X,Y,f,-8,8,'var(--acc)')+dot(X,Y,v.p,0,'var(--acc2)')+dot(X,Y,v.q,0,'var(--acc2)')+dot(X,Y,vx,vy,'var(--ink)',5)+dot(X,Y,tx,ty,'var(--ok)',11,0)),
+ read:`f(x) = ${v.a}x² ${fmt(B)}x ${fmt(C)}<br>Vertex (${vx}, ${r1(vy)})`,ok:[v.p,v.q].sort((a,b)=>a-b).join()==c.r.join()&&v.a==c.a,note:`The green ring marks the target vertex.`}}},
+expo:{t:"Beat the savings plan",tags:"A.PAR.8 · A.FGR.9 · exponential vs. linear",
+ctl:[["r","Growth rate r (% per week)",0,100,1,10]],
+ch:[
+{goal:"Plan A saves $100 plus $20 per week. Plan B starts at $10 and grows r% per week. Find the smallest whole r where B is ahead at week 10.",A0:100,Am:20,B0:10,wk:10,ym:400,gy:50,hint:"Plan A is $300 at week 10. Raise r until B crosses the dashed week-10 marker above A, then back off one percent at a time.",why:"10(1 + r)¹⁰ must exceed 300, so 1 + r > 30^(1/10) ≈ 1.41. At 40% B is about $289; at 41% it’s about $311."},
+{goal:"Plan A is $200 plus $25 per week. Plan B starts at only $20. Find the smallest whole r that puts B ahead at week 8.",A0:200,Am:25,B0:20,wk:8,ym:600,gy:50,hint:"Plan A is $400 at week 8. Plan B must grow by a factor of 20 over 8 weeks, which is a bit more than 45% each week.",why:"20(1 + r)⁸ must exceed 400, so 1 + r > 20^(1/8) ≈ 1.454. At 45% B is about $391; at 46% it’s about $413."},
+{goal:"Plan A is $50 plus $10 per week. Plan B starts at $5. Find the smallest whole r that puts B ahead at week 12.",A0:50,Am:10,B0:5,wk:12,ym:200,gy:25,hint:"Plan A is $170 at week 12. Plan B must multiply by 34 over 12 weeks.",why:"5(1 + r)¹² must exceed 170, so 1 + r > 34^(1/12) ≈ 1.342. At 34% B is about $168; at 35% about $183. A smaller start needs a faster rate."}],
+draw(v,c){const g=1+v.r/100,B=x=>c.B0*Math.pow(g,x),A=x=>c.A0+c.Am*x,pass=B(c.wk)>A(c.wk),prev=c.B0*Math.pow(g-.01,c.wk)>A(c.wk);
+ return{svg:P([0,12,0,c.ym,1,c.gy],(X,Y)=>curve(X,Y,A,0,12,'var(--acc2)')+curve(X,Y,B,0,12,'var(--acc)')+seg(X,Y,[c.wk,0],[c.wk,c.ym],'var(--ink)',1.5,'5 4')),
+ read:`Week ${c.wk}: Plan A $${A(c.wk)} · Plan B $${Math.round(B(c.wk))}`,ok:pass&&!prev,note:pass&&prev?`B is ahead, but a smaller whole percent works too.`:''}}},
+seq:{t:"Tune a sequence",tags:"A.FGR.2 · arithmetic sequences as linear functions",
+ctl:[["a","First term",-10,20,.5,0],["d","Common difference d",-5,5,.5,1]],
+ch:[
+{goal:"A sequence starts at 4 and its 10th term is 31. Set the first term and the common difference.",a:4,n:10,t:31,hint:"Going from term 1 to term 10 takes nine equal steps. How much total growth is that?",why:"f(n) = 4 + d(n − 1). At n = 10, 4 + 9d = 31, so d = 3. The dots lie on a line with slope d."},
+{goal:"A countdown starts at 18 and reaches 0 on term 7. Find the first term and d.",a:18,n:7,t:0,hint:"Six steps take you from 18 down to 0. The difference is negative.",why:"18 + 6d = 0, so d = −3. A negative common difference means a decreasing sequence, like a line with negative slope."},
+{goal:"The first term is −6 and the 8th term is 15. What common difference gets there?",a:-6,n:8,t:15,hint:"From term 1 to term 8 is seven steps, covering a total change of 21.",why:"−6 + 7d = 15, so 7d = 21 and d = 3. Finding d means dividing the total change by the number of steps, which is n − 1, not n."}],
+draw(v,c){const f=n=>v.a+v.d*(n-1),pts=[1,2,3,4,5,6,7,8,9,10];
+ return{svg:P([0,11,-20,60,1,10],(X,Y)=>seg(X,Y,[1,f(1)],[10,f(10)],'var(--line)',2)+pts.map(n=>dot(X,Y,n,f(n),'var(--acc)',5)).join('')+dot(X,Y,c.n,c.t,'var(--ok)',11,0)),
+ read:`f(n) = ${v.a} ${v.d<0?'−':'+'} ${Math.abs(v.d)}(n − 1)<br>Term ${c.n} = ${r1(f(c.n))}`,ok:v.a==c.a&&Math.abs(f(c.n)-c.t)<1e-9,note:`The green ring marks the target for term ${c.n}.`}}},
+fit:{t:"Fit the trend",tags:"A.DSR.10 · scatter plots and line of best fit",
+ctl:[["m","Slope m",-6,6,.1,0],["b","Intercept b",-10,40,.5,0]],
+ch:[
+{goal:"Hours of study vs. quiz points. Tune the line until the dashed gaps (the error) are as small as you can get them.",D:[[1,12],[2,15],[3,15],[4,20],[5,23],[6,24],[7,29],[8,31]],px:10,xu:"hours",yu:"points",hint:"Points climb about 3 per hour. Try that slope, then shift the intercept.",why:"The best-fit line balances the gaps so the squares of the residuals add to the least possible. Use it to predict, but stay near the data."},
+{goal:"A car loses value as it ages. Fit a line through these prices (in $1000s). The slope should be negative.",D:[[1,24],[2,21],[3,20],[4,16],[5,14],[6,11],[7,9],[8,6]],px:10,xu:"years",yu:"thousand dollars",hint:"The prices fall about 2.5 per year, so try m = −2.5, with an intercept near 27.",why:"A negative slope means the value falls each year. The intercept is the price at age 0, about $27 thousand."},
+{goal:"Miles ridden vs. minutes. The points are a bit scattered, so aim for a line that sits in the middle of the cloud.",D:[[1,8],[2,12],[3,13],[4,19],[5,21],[6,26],[7,27],[8,33]],px:10,xu:"miles",yu:"minutes",hint:"The slope is about 3.5 minutes per mile and the intercept is close to 5.",why:"Even when no line touches every point, the best-fit line leaves positive and negative gaps that offset each other."}],
+draw(v,c){const D=c.D,n=8,mx=D.reduce((s,p)=>s+p[0],0)/n,my=D.reduce((s,p)=>s+p[1],0)/n,M=D.reduce((s,p)=>s+(p[0]-mx)*(p[1]-my),0)/D.reduce((s,p)=>s+(p[0]-mx)**2,0),B=my-M*mx,sse=(m,b)=>D.reduce((s,p)=>s+(p[1]-m*p[0]-b)**2,0),e=sse(v.m,v.b),lim=sse(M,B)*1.5+3,f=x=>v.m*x+v.b;
+ return{svg:P([0,10,0,40,1,5],(X,Y)=>D.map(p=>seg(X,Y,p,[p[0],f(p[0])],'var(--acc2)',1.5,'3 3')).join('')+curve(X,Y,f,0,10,'var(--ink)')+D.map(p=>dot(X,Y,p[0],p[1],'var(--acc)',5)).join('')),
+ read:`Squared error ${r1(e)}<br>At ${c.px} ${c.xu}: ${r1(f(c.px))} ${c.yu}`,ok:e<=lim,note:e<=lim?'':`Keep tuning. A closer fit is possible.`}}},
+sort:{t:"Sort the numbers",tags:"A.NR.5 · rational and irrational numbers",
+ch:[
+{goal:"Tap each number to send it to Rational or Irrational. Tap again to move it along.",C:[["√16",1],["√18",0],["0.75",1],["π",0],["0.333…",1],["∛27",1],["∛10",0]],hint:"Can it be written as a fraction of integers? Perfect squares and cubes simplify; other roots and π never end or repeat.",why:"√16 = 4, ∛27 = 3, 0.75 = 3/4 and 0.333… = 1/3 are ratios of integers. √18, ∛10 and π never end or repeat."},
+{goal:"Same job, trickier numbers. Look for hidden perfect squares and cubes.",C:[["√25",1],["√50",0],["−2.5",1],["∛8",1],["√2 ÷ 2",0],["7/3",1],["√(9/4)",1],["π + 1",0]],hint:"√(9/4) = 3/2. √50 = 5√2, and dividing √2 by 2 doesn’t make it a fraction of integers.",why:"A root is rational only if the number under it is a perfect power (or a ratio of them). Adding or dividing an irrational by a nonzero rational stays irrational."},
+{goal:"Now they’re expressions. Simplify first, then sort.",C:[["2 + √3",0],["√2 · √2",1],["√8 ÷ √2",1],["3π",0],["√3 · √12",1],["√5 + √5",0],["0.5 + 1/4",1]],hint:"√2 · √2 = 2. √8 ÷ √2 = √4. √3 · √12 = √36. Which ones lose the root completely?",why:"Rational + irrational is irrational (2 + √3, 3π). Products and quotients of roots can collapse: √2·√2 = 2, √8÷√2 = 2, √3·√12 = 6. √5 + √5 = 2√5 is still irrational."}],
+custom(el,fin,c){const C=c.C,z=C.map(()=>0),names=["Not sorted","Rational","Irrational"];
+ const run=()=>{el.innerHTML=[0,1,2].map(k=>`<div class="bk"><div>${names[k]}</div><div class="pool">${C.map((q,i)=>z[i]==k?`<button data-i="${i}">${q[0]}</button>`:'').join('')}</div></div>`).join('');
+  el.querySelectorAll('button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;z[i]=(z[i]+1)%3;run()});
+  const un=z.filter(x=>!x).length,wr=C.filter((q,i)=>z[i]&&(z[i]==1)!=!!q[1]).length;
+  fin(!un&&!wr,un?`${un} still to sort.`:wr?`${wr} number${wr>1?'s sit':' sits'} in the wrong bucket.`:'')};run()}}
+};
+const KEY='alg-lab-v1';let G={done:{},xp:0,badges:[],fp:{},last:'',streak:0,run:0},cur,tv={};
+try{Object.assign(G,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(G))}catch(e){}};
+const toastEl=document.createElement('div');toastEl.className='toast';toastEl.setAttribute('role','status');document.body.appendChild(toastEl);
+let tt;const toast=m=>{toastEl.innerHTML=m;toastEl.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove('show'),3400)};
+const tot=()=>Object.values(ST).reduce((s,x)=>s+x.ch.length,0),RK=["Rookie","Plotter","Solver","Grapher","Analyst","Algebra Ace"],lvl=()=>Math.floor(G.xp/100)+1,rank=()=>RK[Math.min(lvl()-1,5)],solved=()=>Object.keys(G.done).length,stars=()=>Object.values(G.done).reduce((a,b)=>a+b,0);
+const BD=[{id:'first',n:'First solve',i:'🌱',t:()=>solved()>=1},{id:'half',n:'Halfway there',i:'🧭',t:()=>solved()>=11},{id:'master',n:'Station master',i:'🏅',t:()=>Object.keys(ST).some(k=>ST[k].ch.every((_,j)=>G.done[k+':'+j]))},{id:'pure',n:'3 no-hint solves in a row',i:'⚡',t:()=>G.run>=3},{id:'explorer',n:'Free-play explorer',i:'🔭',t:()=>Object.keys(G.fp).length>=3},{id:'all',n:'Lab complete',i:'🏆',t:()=>solved()==tot()},{id:'perfect',n:'Perfect lab',i:'💎',t:()=>stars()==tot()*3}];
+function reward(msgs,ol){BD.filter(b=>!G.badges.includes(b.id)&&b.t()).forEach(b=>{G.badges.push(b.id);msgs.push(`${b.i} Badge: ${b.n}`)});if(lvl()>ol)msgs.push(`⬆️ Level ${lvl()}: ${rank()}`);save();if(msgs.length)toast(msgs.join('<br>'))}
+function award(k,i,st){const key=k+':'+i,old=G.done[key]||0,ol=lvl(),msgs=[];let gain=0;
+ if(st>old){gain=(st-old)*10;G.xp+=gain;G.done[key]=st;msgs.push(`+${gain} XP`)}
+ const td=new Date().toLocaleDateString('en-CA');if(G.last!=td){const y=new Date(Date.now()-864e5).toLocaleDateString('en-CA');G.streak=G.last==y?G.streak+1:1;G.last=td;msgs.push(`🔥 ${G.streak}-day streak`)}
+ G.run=st==3?G.run+1:0;reward(msgs,ol);return gain}
+const simp=n=>{let o=1,r=n;for(let f=Math.floor(Math.sqrt(n));f>1;f--)if(n%(f*f)==0){o=f;r=n/(f*f);break}return[o,r]};
+Object.assign(ST.mid,{fp:"Move all four sliders and watch the midpoint, distance and slope. What happens when A and B share an x-value?",free:{c:()=>({m:[99,99]})}});
+Object.assign(ST.ineq,{fp:"Build any inequality you like. What changes when you flip the shading? What happens to the line when m = 0?",free:{c:()=>({G:[],R:[]})}});
+Object.assign(ST.quad,{fp:"Move the roots and the stretch. Where does the vertex always land? What happens when a is negative?",free:{c:()=>({r:[99,99],a:0})}});
+Object.assign(ST.expo,{fp:"Set both plans yourself. Can you make the exponential plan win by week 5? How does a bigger starting gap change the rate you need?",free:{x:[["B0","Plan B start ($)",1,50,1,10],["A0","Plan A start ($)",0,200,10,100],["Am","Plan A adds per week ($)",0,50,5,20]],c:v=>({A0:v.A0,Am:v.Am,B0:v.B0,wk:10,ym:400,gy:50})}});
+Object.assign(ST.seq,{fp:"Change the first term and the common difference. What does d do to the dots? Try negative values and half steps.",free:{c:()=>({a:0,n:10,t:99})}});
+Object.assign(ST.fit,{fp:"Pick a data set and fit it yourself. Watch the squared error drop as the line improves.",free:{x:[["ds","Data set","tog",["Study","Car value","Cycling"]]],c:v=>ST.fit.ch[v.ds||0]}});
+Object.assign(ST.sort,{fp:"Slide n and watch √n. Which values of n up to 200 give a rational result? How does the simplified radical form change?",free:{custom(el){el.innerHTML=`<label>n <b id="fn">50</b><input type="range" id="fs" min="1" max="200" value="50"></label><div class="ro" id="fr"></div>`;
+ const u=()=>{const n=+document.getElementById('fs').value,[o,r]=simp(n);document.getElementById('fn').textContent=n;document.getElementById('fr').innerHTML=`√${n} = ${r==1?o:(o==1?'':o)+'√'+r} ≈ ${Math.sqrt(n).toFixed(4)}<br>${r==1?'Rational: a perfect square':'Irrational'}`};document.getElementById('fs').oninput=u;u()}}});
+
+const FH=["Free play has no goal and no stars. Move any slider and watch the graph and the numbers change.","Use the questions in the green box as ideas to explore.","When you’re ready, tap a numbered challenge at the top to earn stars."];
+Object.assign(ST.mid,{how:["Use the four sliders to move point A (blue) and point B (orange) around the grid.","Read the numbers under the graph. They show the midpoint, the distance between the points, and the slope of the line through them.","The yellow goal tells you what those numbers must equal. The green ring shows where the midpoint has to land.","Keep adjusting until the goal is met. Remember, the midpoint is the average of the two x-values and the average of the two y-values."]});
+Object.assign(ST.ineq,{how:["The slope slider tilts the boundary line. The intercept slider moves it up or down.","Use the Shade buttons to choose which side of the line is shaded: above or below.","Goal: every blue dot inside the shaded area and every orange dot outside it. The message under the graph tells you how many dots are on the wrong side.","The inequality under the graph updates as you move the sliders. Read it to connect the picture to the algebra."]});
+Object.assign(ST.quad,{how:["Root 1 and Root 2 move the two orange dots where the curve crosses the x-axis.","The stretch slider (a) makes the curve narrower or wider. A negative a flips it to open downward.","The black dot is the vertex, the highest or lowest point. Make it land on the green ring.","The equation and vertex under the graph update as you move the sliders."]});
+Object.assign(ST.expo,{how:["Plan A (orange) is a straight line: it adds the same amount every week. Plan B (blue) is exponential: it grows by a percent every week.","Use the slider to change Plan B’s weekly growth rate r. The dashed vertical line marks the week the goal asks about.","Compare the dollar amounts under the graph for that week. You need Plan B to be ahead, using the smallest whole-number r that works.","Tip: raise r until B is ahead, then lower it one percent at a time until it stops working."]});
+Object.assign(ST.seq,{how:["Each blue dot is a term of the sequence. Term 1 is on the left and term 10 is on the right.","Set the first term and the common difference d, the amount added at each step.","The green ring marks the term and value the goal asks for. The formula and the value of that term show under the graph.","Adjust until the dots pass through the ring and every condition in the goal is true."]});
+Object.assign(ST.fit,{how:["Each blue dot is a data point. The black line is your guess for the trend.","The slope slider tilts the line. The intercept slider moves it up or down.","The dashed orange gaps show how far each point is from your line. The squared error under the graph adds them up, and smaller is better.","Keep tuning until the error is small enough to solve the challenge. Then read the prediction under the graph."]});
+Object.assign(ST.sort,{how:["Every number starts in the Not sorted box.","Tap a number to move it to Rational. Tap it again to move it to Irrational. Tap a third time to put it back.","Rational numbers can be written as a fraction of integers. Irrational numbers never end or repeat.","Sort every number. The message under the boxes tells you how many are unsorted or in the wrong box, but not which ones."]});
+function home(){cur=null;const L=lvl(),p=G.xp%100;
+ let h=`<h1>Algebra <mark>Lab</mark></h1><div class="hud"><div><b>Level ${L} · ${rank()}</b><span>🔥 ${G.streak} · ★ ${stars()}/${tot()*3}</span></div><div class="xp" role="progressbar" aria-label="XP to next level" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${p}"><i style="width:${p}%"></i></div><small>${p} / 100 XP to level ${L+1}</small></div><details class="how"${G.xp?'':' open'}><summary>How the Lab works</summary><ol><li>Pick a station below. Each has three challenges and a free-play sandbox.</li><li>Read the yellow goal at the top. It tells you what to make happen.</li><li>Move the sliders (or tap) and watch the graph and numbers update right away.</li><li>Stuck? Open “Need a hint?” That costs one star.</li><li>Solve a challenge to earn stars and XP. Solving without a hint earns 3 stars.</li></ol></details>`;
+ for(const k in ST){const n=ST[k].ch.length,d=ST[k].ch.filter((_,j)=>G.done[k+':'+j]).length,sc=ST[k].ch.reduce((a,_,j)=>a+(G.done[k+':'+j]||0),0),nx=ST[k].ch.findIndex((_,j)=>!G.done[k+':'+j]);
+  h+=`<button class="st" onclick="openS('${k}',${nx<0?0:nx})"><span><b>${ST[k].t}</b><small>${ST[k].tags}</small></span><span class="mk"><small>${d==n?'✓ ':''}★${sc}/${n*3}</small></span></button>`}
+ h+=`<h2>Badges</h2><div>`+BD.map(b=>`<span class="b ${G.badges.includes(b.id)?'':'lk'}">${b.i} ${b.n}</span>`).join('')+`</div><p class="sub">${solved()} of ${tot()} challenges solved${solved()==tot()?'. Lab complete.':''}</p>`;app.innerHTML=h;scrollTo(0,0)}
+
+function openS(k,i=0){cur=k;const s=ST[k],fr=i==='f',c=fr?null:s.ch[i];tv={};let used=false;
+ let h=`<button class="back" onclick="home()">← All stations</button><h2>${s.t}</h2><div class="tag">${s.tags}</div><div class="cs" role="group" aria-label="Modes">`+s.ch.map((_,j)=>`<button class="${j===i?'on':''}" aria-label="Challenge ${j+1}" onclick="openS('${k}',${j})">${G.done[k+':'+j]?'✓':j+1}</button>`).join('')+`<button class="${fr?'on':''}" onclick="openS('${k}','f')">Free play</button></div><div class="goal ${fr?'free':''}">${fr?s.fp:c.goal}</div><details class="how"${G.how&&G.how[k]?'':' open'}><summary>${fr?'How free play works':'How to use this station'}</summary><ol>${(fr?FH:s.how).map(x=>`<li>${x}</li>`).join('')}</ol></details>`;
+ const cl=fr?s.ctl.concat((s.free&&s.free.x)||[]):s.ctl,cust=fr?s.free.custom:s.custom;
+ h+=cust?`<div id="cu"></div>`:`<div id="pl"></div><div class="ctl">`+cl.map(q=>q[2]=='tog'?`<div class="tg" role="group" aria-label="${q[1]}">${q[3].map((o,j)=>`<button data-k="${q[0]}" data-j="${j}">${o}</button>`).join('')}</div>`:`<label>${q[1]} <b id="v_${q[0]}">${q[5]}</b><input type="range" id="c_${q[0]}" min="${q[2]}" max="${q[3]}" step="${q[4]}" value="${q[5]}"></label>`).join('')+`</div><div class="ro" id="ro"></div>`;
+ h+=`<div class="note" id="nt" aria-live="polite"></div><div id="fb"></div>`+(fr?'':`<details><summary>Need a hint? (costs a star)</summary><p>${c.hint}</p></details>`);
+ app.innerHTML=h;scrollTo(0,0);
+ G.how=G.how||{};G.how[k]=1;save();const dt=app.querySelector('details:not(.how)');if(dt)dt.ontoggle=()=>{if(dt.open)used=true};
+ if(fr&&!G.fp[k]){G.fp[k]=1;const ol=lvl();G.xp+=5;reward(['+5 XP for exploring'],ol)}
+ const fin=(ok,note)=>{document.getElementById('nt').textContent=ok?'':(note||'');const f=document.getElementById('fb');
+  if(ok&&!f.innerHTML){const st=used?2:3,gain=award(k,i,st),nx=i+1<s.ch.length;app.querySelectorAll('.cs button')[i].textContent='✓';
+   f.innerHTML=`<div class="fb"><div class="stars" role="img" aria-label="${st} of 3 stars">${'★'.repeat(st)}<span class="off">${'★'.repeat(3-st)}</span></div><b>Solved${gain?` · +${gain} XP`:''}.</b> ${c.why}${st<3?'<br><small>Solve it without a hint for 3 stars.</small>':''}</div><button class="go" onclick="${nx?`openS('${k}',${i+1})`:'home()'}">${nx?'Next challenge':'Back to the lab'}</button>`}};
+ if(cust){cust(document.getElementById('cu'),fin,c);return}
+ const upd=()=>{const v={};cl.forEach(q=>{if(q[2]=='tog')v[q[0]]=tv[q[0]]||0;else{const e=document.getElementById('c_'+q[0]);v[q[0]]=+e.value;document.getElementById('v_'+q[0]).textContent=e.value}});
+  const r=s.draw(v,fr?s.free.c(v):c);document.getElementById('pl').innerHTML=r.svg;document.getElementById('ro').innerHTML=r.read;if(!fr)fin(r.ok,r.note)};
+ app.querySelectorAll('input').forEach(e=>e.oninput=upd);
+ app.querySelectorAll('.tg button').forEach(b=>{b.onclick=()=>{tv[b.dataset.k]=+b.dataset.j;b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x==b));upd()}});
+ app.querySelectorAll('.tg').forEach(g=>g.querySelector('button').classList.add('on'));upd()}
+home();
+</script>
+</body>
+</html>
